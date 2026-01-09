@@ -127,12 +127,29 @@ cargo build --release
 ```
 PUM_PC-Usage-Monitoring/
 ├── src/
-│   └── main.rs          # 核心应用逻辑
-├── Cargo.toml           # 依赖配置
-├── README.md            # 项目文档
-└── target/release/      # 编译输出
+│   ├── main.rs              # 程序入口 (精简)
+│   ├── app.rs               # GUI应用逻辑 (egui界面)
+│   ├── database.rs          # 数据库操作 (SQLite)
+│   ├── monitor.rs           # 窗口监控 (Windows API)
+│   ├── tray.rs              # 系统托盘 (Win32)
+│   ├── utils.rs             # 工具函数 (字体、图标、网站提取)
+│   └── visuals_helper.rs    # 视觉风格配置
+├── Cargo.toml               # 依赖配置
+├── README.md                # 项目文档
+└── target/release/          # 编译输出
     └── pc_usage_monitor.exe
 ```
+
+### 模块职责划分
+
+| 模块 | 职责 | 行数 |
+|------|------|------|
+| `main.rs` | 程序入口、线程启动 | ~40 |
+| `app.rs` | GUI界面、事件处理 | ~350 |
+| `database.rs` | SQLite操作、数据持久化 | ~120 |
+| `monitor.rs` | 窗口监控、进程追踪 | ~80 |
+| `tray.rs` | 系统托盘、菜单处理 | ~150 |
+| `utils.rs` | 字体加载、图标生成、网站识别 | ~180 |
 
 ## 开发进度
 
@@ -146,6 +163,8 @@ PUM_PC-Usage-Monitoring/
 - [x] 主题切换功能
 - [x] 设置界面
 - [x] 报表导出
+- [x] **Git版本管理** (2026-01-09)
+- [x] **代码重构** - 按职责拆分模块 (2026-01-09)
 
 ## 性能特点
 
